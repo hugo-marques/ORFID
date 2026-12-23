@@ -45,6 +45,7 @@ import_ORFID <- function(file, delim, verbose = FALSE) {
     if (("DUR" %in% names(raw_data))) {
         raw_data <- raw_data %>%
             dplyr::mutate(DUR = as.character(DUR)) %>%
+            dplyr::mutate(DUR = sub("^([0-9]{2})h([0-9]{2})m([0-9]{2}(\\.[0-9]+)?)s$", "\\1:\\2:\\3", DUR)) %>%
             dplyr::mutate(DUR = readr::parse_time(DUR, '%H:%M:%OS'))
     }
     
